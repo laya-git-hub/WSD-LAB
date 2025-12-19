@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Café Management System</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #f9f6f1;
+      color: #333;
+      scroll-behavior: smooth;
+    }
+    header {
+      background-color: #4b2e05;
+      color: white;
+      text-align: center;
+      padding: 25px 0;
+      font-size: 1.8em;
+      letter-spacing: 1px;
+    }
+    nav {
+      background-color: #6a4313;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 14px 20px;
+      display: block;
+      transition: background 0.3s;
+    }
+    nav a:hover { background-color: #8b5a2b; }
+    section { padding: 50px 20px; text-align: center; }
+    section h2 {
+      color: #4b2e05;
+      margin-bottom: 20px;
+      font-size: 2em;
+      border: 2px solid black;
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 10px;
+      background-color: white;
+    }
+
+    /* HOME */
+    #home {
+      background: url('https://images.unsplash.com/photo-1504754524776-8f4f37790ca0') center/cover no-repeat;
+      color: white;
+      padding: 120px 20px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.4);
+    }
+    #home h2 {
+      font-size: 2.8em;
+      -webkit-text-stroke: 1px wheat;
+      display: inline-block;
+      padding: 15px 25px;
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.3);
+    }
+    #home p {
+      font-size: 1.4em;
+      margin-top: 15px;
+      -webkit-text-stroke: 1px rgb(87, 61, 13);
+      display: inline-block;
+      padding: 10px 20px;
+    }
+
+    /* MENU GRID */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      margin-top: 30px;
+    }
+    .menu-item {
+      background-color: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: 0.3s;
+    }
+    .menu-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+    }
+    .menu-item img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    /* CATEGORY */
+    .category-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+      margin-top: 20px;
+    }
+
+    .category-card {
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+      width: 180px;
+      padding: 15px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .category-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+    }
+    .category-card img {
+      width: 100%;
+      height: 120px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+   .gallery-grid img {
+  border-radius: 10px;              /* smooth rounded corners */
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);  /* soft shadow */
+  transition: transform 0.3s ease, box-shadow 0.3s ease; /* smooth hover */
+  object-fit: cover;                /* clean cropping */
+}
+
+
+
+    /* ORDER SUMMARY TABLE */
+    #order-summary {
+      margin-top: 25px;
+      background: #fff;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 90%;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      display: none;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    table, th, td {
+      border: 1px solid #ccc;
+      padding: 10px;
+    }
+    th { background: #f3e6d3; }
+
+    footer {
+      background-color: #4b2e05;
+      color: white;
+      text-align: center;
+      padding: 20px 0;
+      font-size: 0.9em;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+
+<nav>
+  <a href="#home" onclick="showSection('home')">Home</a>
+  <a href="#about" onclick="showSection('about')">About Us</a>
+  <a href="#menu" onclick="showSection('menu')">Menu</a>
+  <a href="#category" onclick="showSection('category')">Category</a>
+  <a href="#order" onclick="showSection('order')">Order</a>
+  <a href="#gallery" onclick="showSection('gallery')">Gallery</a>
+  <a href="#feedback" onclick="showSection('feedback')">Feedback</a>
+  <a href="#contact" onclick="showSection('contact')">Contact Us</a>
+</nav>
+
+<section id="home">
+  <h2>Welcome to Brew Haven Café</h2>
+  <p>Where every sip tells a story — freshly brewed with love since 2010.</p>
+</section>
+
+<section id="about" style="display:none;">
+  <h2>About Us</h2>
+  <p>We blend quality, comfort, and care. Our café brings you artisan coffee, delicious snacks, and a space to relax.</p>
+</section>
+
+
+<section id="menu" style="display:none;">
+  <h2>Our Menu</h2>
+  <h3 id="coffee">☕ Coffee</h3>
+  <div class="menu-grid">
+    <div class="menu-item"><img src="https://images.unsplash.com/photo-1511920170033-f8396924c348"><h3>Espresso</h3><p>Strong – ₹120</p></div>
+    <div class="menu-item"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93"><h3>Cappuccino</h3><p>Creamy – ₹150</p></div>
+    <div class="menu-item"><img src="https://images.unsplash.com/photo-1541167760496-1628856ab772"><h3>Latte</h3><p>Smooth – ₹140</p></div>
+    <div class="menu-item"><img src="https://www.eatingbirdfood.com/wp-content/uploads/2025/06/Iced-Coffee-Horizontal.jpg"><h3>Iced Coffee</h3><p>Cold – ₹130</p></div>
+  </div><br><br>
+
+  <h3 id="food">🍕 Food</h3>
+  <div class="menu-grid">
+    <div class="menu-item"><img src="https://www.moulinex-me.com/medias/?context=bWFzdGVyfHJvb3R8MTQzNTExfGltYWdlL2pwZWd8YUdObEwyaG1aQzh4TlRrMk9EWXlOVGM0TmpreE1DNXFjR2N8MmYwYzQ4YTg0MTgzNmVjYTZkMWZkZWZmMDdlMWFlMjRhOGIxMTQ2MTZkNDk4ZDU3ZjlkNDk2MzMzNDA5OWY3OA"><h3>Pepperoni Pizza</h3><p>₹220</p></div>
+    <div class="menu-item"><img src="https://www.sustainablecooks.com/wp-content/uploads/2021/12/Air-Fryer-Waffle-Fries-6.jpg"><h3>Waffle Fries</h3><p>₹130</p></div>
+    <div class="menu-item"><img src="https://cookingwithkarli.com/wp-content/uploads/2023/05/chicken-club-sandwich-ft.jpg"><h3>Club Sandwich</h3><p>₹120</p></div>
+    <div class="menu-item"><img src="https://themodernnonna.com/wp-content/uploads/2025/02/Mexican-Hot-Dogs-14-scaled.jpg"><h3>Hotdog</h3><p>₹140</p></div>
+  </div><br><br>
+
+  <h3 id="pastries">🍰 Pastries & More</h3>
+  <div class="menu-grid">
+    <div class="menu-item"><img src="https://www.oliveandmango.com/images/uploads/2022_08_21_lemon_blueberry_cheesecake_1.jpg"><h3>Blueberry Cheesecake</h3><p>₹160</p></div>
+    <div class="menu-item"><img src="https://icecreambakery.in/wp-content/uploads/2024/12/Brownie-Recipe-with-Cocoa-Powder.jpg"><h3>Brownie</h3><p>₹100</p></div>
+    <div class="menu-item"><img src="https://www.thepyperskitchen.com/wp-content/uploads/2022/01/CF53CFB1-778E-46F8-8F69-C5DE74D42030.jpeg"><h3>Crepe Cake</h3><p>₹150</p></div>
+    <div class="menu-item"><img src="https://krollskorner.com/wp-content/uploads/2024/01/Brown-Butter-Choc-Chunk-Cookies_LowRes-019.jpg"><h3>Cookies</h3><p>₹80</p></div>
+  </div><br><br>
+
+  <h3 id="drinks">🍹 Drinks</h3>
+  <div class="menu-grid">
+    <div class="menu-item"><img src="https://cdnimg.webstaurantstore.com/images/products/large/428199/2971043.jpg"><h3>Ginger Ale</h3><p>₹110</p></div>
+    <div class="menu-item"><img src="https://dinnerthendessert.com/wp-content/uploads/2025/06/Lemonade-Recipe-10.jpg"><h3>Lemonade</h3><p>₹90</p></div>
+    <div class="menu-item"><img src="https://www.ourhappymess.com/wp-content/uploads/2023/07/Triple-Berry-Smoothie-square-featured-500x375.jpg"><h3>Berry Smoothie</h3><p>₹140</p></div>
+    <div class="menu-item"><img src="https://images.prismic.io/goodnature/9d56db42-f41f-42b8-b066-ac20bad8349c_does-orange-juice-have-calcium.jpg?auto=compress%2Cformat&q=75"><h3>Orange Juice</h3><p>₹100</p></div>
+  </div>
+</section>
+
+<section id="category" style="display:none;">
+  <h2>Categories</h2>
+  <div class="category-grid">
+    <div class="category-card" onclick="scrollToCategory('coffee')"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93"><h4>☕ Coffee</h4></div>
+    <div class="category-card" onclick="scrollToCategory('food')"><img src="https://cookingwithkarli.com/wp-content/uploads/2023/05/chicken-club-sandwich-ft.jpg"><h4>🍕 Food</h4></div>
+    <div class="category-card" onclick="scrollToCategory('pastries')"><img src="https://www.oliveandmango.com/images/uploads/2022_08_21_lemon_blueberry_cheesecake_1.jpg"><h4>🍰 Pastries</h4></div>
+    <div class="category-card" onclick="scrollToCategory('drinks')"><img src="https://dinnerthendessert.com/wp-content/uploads/2025/06/Lemonade-Recipe-10.jpg"><h4>🍹 Drinks</h4></div>
+  </div>
+</section>
+
+
+<section id="order" style="display:none;">
+  <h2>Place an Order</h2>
+  <form onsubmit="event.preventDefault(); addItem();">
+    <select id="order-item" required>
+      <option value="">Select Item</option>
+      <option value="Espresso">Espresso – ₹120</option>
+      <option value="Cappuccino">Cappuccino – ₹150</option>
+      <option value="Latte">Latte – ₹140</option>
+      <option value="Iced Coffee">Iced Coffee – ₹130</option>
+
+      <option value="Pepperoni Pizza">Pepperoni Pizza – ₹220</option>
+      <option value="Waffle Fries">Waffle Fries – ₹130</option>
+      <option value="Club Sandwich">Club Sandwich – ₹120</option>
+      <option value="Hotdog">Hotdog – ₹140</option>
+
+      <option value="Blueberry Cheesecake">Blueberry Cheesecake – ₹160</option>
+      <option value="Brownie">Brownie – ₹100</option>
+      <option value="Crepe Cake">Crepe Cake – ₹150</option>
+      <option value="Cookies">Cookies – ₹80</option>
+
+      <option value="Ginger Ale">Ginger Ale – ₹110</option>
+      <option value="Lemonade">Lemonade – ₹90</option>
+      <option value="Berry Smoothie">Berry Smoothie – ₹140</option>
+      <option value="Orange Juice">Orange Juice – ₹100</option>
+    </select>
+
+    <input type="number" id="order-qty" min="1" value="1">
+    <button type="submit">Add to Order</button>
+
+    <form onsubmit="event.preventDefault(); addItem();">
+    <button type="button" onclick="resetOrder()">Reset</button>
+
+
+  </form>
+
+  <div id="order-summary"></div>
+</section>
+
+
+<section id="gallery" spacing="40" style="display:none;">
+  <h2>Gallery</h2>
+  <div class="gallery-grid">
+    <img src="https://media.istockphoto.com/id/2166737641/photo/food-and-drink-ready-to-eat-for-breakfast-in-restaurant-fried-egg-on-sandwich-with-cappuccino.jpg?s=612x612&w=0&k=20&c=EbLpVJSm9jCQ9PYF5FIusm0Xi0LYahky5F4M_hCdTXc=" width="300" height="250">
+    <img src="https://images.ctfassets.net/rric2f17v78a/7Lr0vU7nQILD6tK16gvOA2/509a6f094e00f1dd5df682abf53a105a/cafe-menu.jpg" width="300" height="250">
+    <img src="https://images.unsplash.com/photo-1620807773206-49c1f2957417?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8Y29mZmVlJTIwbWFjaGluZXxlbnwwfHwwfHx8MA%3D%3D" width="300" height="250">
+    <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348" width="300" height="250">
+    <img src="https://kernigkrafts.com/wp-content/uploads/2019/05/cafe-coffee-design-tasty.jpg" width="300" height="250">
+    <img src="https://img.freepik.com/premium-photo/coffee-cup-table-cafe_1048944-29029507.jpg?semt=ais_incoming&w=740&q=80" width="300" height="250">
+  </div>
+</section>
+
+<section id="feedback" style="display:none;">
+  <h2>Feedback</h2>
+  <textarea rows="4" placeholder="Share your feedback..."></textarea><br>
+  <button>Submit</button>
+</section>
+
+<section id="contact" style="display:none;">
+  <h2>Contact Us</h2>
+
+  <div id="contact-info">Loading contact details...</div>
+</section>
+
+
+<footer> Café Management System</footer>
+
+<script>
+
+let orderList = [];   
+const prices = {
+  "Espresso": 120,
+  "Cappuccino": 150,
+  "Latte": 140,
+  "Iced Coffee": 130,
+  "Pepperoni Pizza": 220,
+  "Waffle Fries": 130,
+  "Club Sandwich": 120,
+  "Hotdog": 140,
+  "Blueberry Cheesecake": 160,
+  "Brownie": 100,
+  "Crepe Cake": 150,
+  "Cookies": 80,
+  "Ginger Ale": 110,
+  "Lemonade": 90,
+  "Berry Smoothie": 140,
+  "Orange Juice": 100
+};
+
+function loadContactAJAX() {
+
+  const xhr = new XMLHttpRequest();
+
+  xhr.open("GET", "cafecontact.json", true);
+
+  xhr.onreadystatechange = function () {
+    if (xhr.readyState === 4 && xhr.status === 200) {
+
+      const info = JSON.parse(xhr.responseText);
+
+      document.getElementById("contact-info").innerHTML = `
+        <p><strong>📍 Address:</strong> ${info.address}</p>
+        <p><strong>📞 Phone:</strong> ${info.phone}</p>
+        <p><strong>📧 Email:</strong> ${info.email}</p>
+        <p><strong>⏱ Working Hours:</strong> ${info.hours}</p>
+      `;
+    }
+    
+  };
+
+  xhr.send();
+}
+loadContactAJAX();
+
+
+function showSection(id) {
+  document.querySelectorAll("section").forEach(sec => sec.style.display = "none");
+  document.getElementById(id).style.display = "block";
+}
+
+function scrollToCategory(id) {
+  showSection('menu');
+  document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+}
+
+function resetOrder() {
+  orderList = [];
+  document.getElementById("order-summary").innerHTML = "";
+  document.getElementById("order-summary").style.display = "none";
+  document.getElementById("order-item").value = "";
+  document.getElementById("order-qty").value = 1;
+}
+
+function addItem() {
+  const item = document.getElementById("order-item").value;
+  const qty = parseInt(document.getElementById("order-qty").value);
+
+  if (!item) return;
+
+  const price = prices[item];  
+  const total = price * qty;
+
+  orderList.push({ item, price, qty, total });
+  updateOrderSummary();
+}
+
+function updateOrderSummary() {
+  const summary = document.getElementById("order-summary");
+  summary.style.display = "block";
+
+  let all = "";
+  let grand = 0;
+
+  orderList.forEach(o => {
+    all += `
+      <tr>
+        <td>${o.item}</td>
+        <td>₹${o.price}</td>
+        <td>${o.qty}</td>
+        <td>₹${o.total}</td>
+      </tr>
+    `;
+    grand += o.total;
+  });
+
+  summary.innerHTML = `
+    <h3>Your Order Items</h3>
+    <table>
+      <tr><th>Item</th><th>Price</th><th>Qty</th><th>Total</th></tr>
+      ${all}
+    </table>
+    <h3>Grand Total: ₹${grand}</h3>
+  `;
+}
+
+</script>
+
+
+</body>
+</html>
+
+
